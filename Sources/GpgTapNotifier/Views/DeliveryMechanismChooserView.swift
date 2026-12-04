@@ -31,13 +31,14 @@ struct DeliveryMechanismChooserView: View {
                 .fixedSize(horizontal: false, vertical: true)
 
             if reminderDeliveryMechanism == .alert {
-                VStack(alignment: .leading) {
+                HStack(spacing: 20) {
                     Picker("Sound:", selection: $alertSound) {
                         Text("None").tag(String?.none)
                         ForEach(Self.systemSoundNames, id: \.self) { name in
                             Text(name).tag(String?.some(name))
                         }
                     }
+                    .fixedSize()
                     .onChange(of: alertSound) { _ in playAlertSound() }
 
                     Slider(value: $alertSoundVolume, in: 0...1) {
