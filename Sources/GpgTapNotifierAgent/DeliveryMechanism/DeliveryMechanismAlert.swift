@@ -3,6 +3,7 @@
 
 import AppKit
 import Foundation
+import GpgTapNotifierUserDefaults
 
 class DeliveryMechanismAlert {
     struct PresentingState {
@@ -74,6 +75,8 @@ extension DeliveryMechanismAlert: DeliveryMechanism {
                     openConfigurationApp()
                 }
             }
+
+            playAlertSound()
         }
     }
 
@@ -87,4 +90,20 @@ extension DeliveryMechanismAlert: DeliveryMechanism {
         presentingState.currentAlertWindow.endSheet(presentingState.currentAlert.window)
         presentingState.currentAlertWindow.close()
     }
+}
+
+/// Plays the configured alert sound. Settings are read on every call so changes
+/// apply to the next reminder. An unknown sound name plays nothing.
+private func playAlertSound() {
+    let soundName = AppUserDefaults.suite?.string(forKey: AppUserDefaults.alertSound.key) ?? AppUserDefaults.alertSound.getDefault()
+    // Not using .double(forKey:) since it returns 0 for unset keys, and 0 is a valid volume.
+    let volume = AppUserDefaults.suite?.object(forKey: AppUserDefaults.alertSoundVolume.key) as? Double ?? AppUserDefaults.alertSoundVolume.getDefault()
+
+    guard let soundName = soundName, let sound = NSSound(named: soundName) else {
+        return
+    }
+    // Restart the sound if a previous alert's sound is still playing.
+    sound.stop()
+    sound.volume = Float(volume)
+    sound.play()
 }
