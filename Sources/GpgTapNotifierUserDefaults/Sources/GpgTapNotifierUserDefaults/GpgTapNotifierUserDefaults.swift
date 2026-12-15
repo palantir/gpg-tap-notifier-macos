@@ -35,6 +35,16 @@ public struct AppUserDefaults  {
         key: "reminderDeliveryMechanism",
         getDefault: { ReminderDeliveryMechanismOption.alert })
 
+    /// Name of a system sound (e.g. "Ping") played when the alert is shown. Nil plays no sound.
+    public static let alertSound = UserDefaultsConfig<String?>(
+        key: "alertSound",
+        getDefault: { nil })
+
+    /// Volume for the alert sound, from 0 to 1.
+    public static let alertSoundVolume = UserDefaultsConfig(
+        key: "alertSoundVolume",
+        getDefault: { 1.0 })
+
     public static let reminderTimeout = UserDefaultsConfig(
         key: "notificationTimeoutSecs",
         getDefault: { 0.5 })
