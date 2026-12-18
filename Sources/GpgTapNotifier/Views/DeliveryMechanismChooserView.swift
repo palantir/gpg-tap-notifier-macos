@@ -26,6 +26,10 @@ struct DeliveryMechanismChooserView: View {
                 .lineLimit(3)
                 .fixedSize(horizontal: false, vertical: true)
 
+            if reminderDeliveryMechanism == .notificationCenter {
+                NotificationSoundPickerView()
+            }
+
             HStack {
                 Spacer()
                 DeliveryMechanismTestButtonView()
