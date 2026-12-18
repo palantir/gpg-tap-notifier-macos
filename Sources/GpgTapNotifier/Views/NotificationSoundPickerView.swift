@@ -18,30 +18,31 @@ struct NotificationSoundPickerView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Picker("Notification sound:", selection: selection) {
-                Text("System Default").tag(String?.none)
-                Divider()
-                ForEach(availableSounds) { sound in
-                    Text(sound.displayName).tag(String?.some(sound.fileName))
+            HStack {
+                Text("Notification sound:")
+                Spacer()
+
+                Picker("Notification sound:", selection: selection) {
+                    Text("System Default").tag(String?.none)
+                    Divider()
+                    ForEach(availableSounds) { sound in
+                        Text(sound.displayName).tag(String?.some(sound.fileName))
+                    }
+                    // Keep a configured value that no longer exists on disk
+                    // selectable rather than showing a blank menu.
+                    if let notificationSound = notificationSound,
+                       !availableSounds.contains(where: { $0.fileName == notificationSound }) {
+                        Text(notificationSound).tag(String?.some(notificationSound))
+                    }
                 }
-                // Keep a configured value that no longer exists on disk
-                // selectable rather than showing a blank menu.
-                if let notificationSound = notificationSound,
-                   !availableSounds.contains(where: { $0.fileName == notificationSound }) {
-                    Text(notificationSound).tag(String?.some(notificationSound))
-                }
+                .labelsHidden()
+                .fixedSize()
             }
-            .frame(maxWidth: 320)
 
             if let installError = installError {
                 Text("Failed to set notification sound: \(installError.localizedDescription)")
                     .font(.caption)
                     .foregroundColor(.red)
-                    .fixedSize(horizontal: false, vertical: true)
-            } else {
-                Text("Add .aiff, .aif, .wav or .caf files shorter than 30 seconds to ~/Library/Sounds to see them here.")
-                    .font(.caption)
-                    .foregroundColor(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
