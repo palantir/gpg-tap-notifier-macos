@@ -47,6 +47,12 @@ public struct AppUserDefaults  {
         key: "notificationBody",
         getDefault: { "A GPG signature has been requested. If you initiated this action, tap your YubiKey's metal contact to confirm." })
 
+    // The file name (e.g. "Glass.aiff") of a sound in the App Group container's
+    // Library/Sounds directory. A nil value plays the system default sound.
+    public static let notificationSound = UserDefaultsConfig<String?>(
+        key: "notificationSound",
+        getDefault: { nil })
+
     public static let automaticallyRestartGpgAgent = UserDefaultsConfig(
         key: "automaticallyRestartGpgAgent",
         getDefault: { true })

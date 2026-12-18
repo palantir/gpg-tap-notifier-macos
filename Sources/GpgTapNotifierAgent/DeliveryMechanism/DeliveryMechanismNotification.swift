@@ -4,6 +4,7 @@
 import Foundation
 import os
 import UserNotifications
+import GpgTapNotifierUserDefaults
 
 class DeliveryMechanismNotification: NSObject {
     let logger = Logger()
@@ -99,7 +100,7 @@ extension DeliveryMechanismNotification: DeliveryMechanism {
         content.categoryIdentifier = NotificationCategories.tapReminder.rawValue
 
         // Always play a sound by default. Users can disable this in System Preferences.
-        content.sound = .default
+        content.sound = readNotificationSound(logger: logger)
 
         let currentNotificationIdentifier = UUID().uuidString
         let request = UNNotificationRequest(identifier: currentNotificationIdentifier, content: content, trigger: nil)
@@ -160,6 +161,26 @@ extension DeliveryMechanismNotification: UNUserNotificationCenterDelegate {
     func userNotificationCenter(_ center: UNUserNotificationCenter, openSettingsFor notification: UNNotification?) {
         openConfigurationApp()
     }
+}
+
+private func readNotificationSound(logger: Logger) -> UNNotificationSound {
+    guard let soundName = AppUserDefaults.suite?.string(forKey: AppUserDefaults.notificationSound.key),
+          !soundName.isEmpty else {
+        return .default
+    }
+
+    // UNNotificationSound looks for this file in the App Group container's
+    // Library/Sounds directory, which the configuration app copies it into.
+    let installedSound = FileManager.default
+        .containerURL(forSecurityApplicationGroupIdentifier: AppUserDefaults.SUITE_NAME)?
+        .appendingPathComponent("Library/Sounds", isDirectory: true)
+        .appendingPathComponent(soundName)
+    guard let installedSound = installedSound, FileManager.default.fileExists(atPath: installedSound.path) else {
+        logger.error("Notification sound \(soundName, privacy: .public) isn't installed in the App Group container. Using the default sound.")
+        return .default
+    }
+
+    return UNNotificationSound(named: UNNotificationSoundName(rawValue: soundName))
 }
 
 enum NotificationCategories: String {

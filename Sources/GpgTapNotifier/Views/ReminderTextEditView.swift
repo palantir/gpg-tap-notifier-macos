@@ -14,6 +14,11 @@ struct ReminderTextEditView: View {
     @AppStorage(AppUserDefaults.reminderTimeout.key, store: AppUserDefaults.suite)
     var reminderTimeout = AppUserDefaults.reminderTimeout.getDefault()
 
+    @AppStorage(AppUserDefaults.reminderDeliveryMechanism.key, store: AppUserDefaults.suite)
+    var reminderDeliveryMechanism = AppUserDefaults.reminderDeliveryMechanism.getDefault()
+
+    @StateObject private var soundModel = NotificationSoundViewModel()
+
     static let sampleReminders = [
         (AppUserDefaults.reminderTitle.getDefault(), AppUserDefaults.reminderBody.getDefault()),
         ("Tap Reminder", "Is your smart card blinking? You may need to tap it."),
@@ -37,7 +42,7 @@ struct ReminderTextEditView: View {
             }
 
             Slider(value: $reminderTimeout, in: 0.5...10, step: 0.5) {
-                Text("Reminder Timeout: \(reminderTimeout, specifier: "%.1f")s")
+                Text("Notification timeout: \(reminderTimeout, specifier: "%.1f")s")
                     .padding(.trailing)
                     .fixedSize()
             } minimumValueLabel: {
@@ -46,15 +51,22 @@ struct ReminderTextEditView: View {
                 Text("10s")
             }
 
+            NotificationSoundPickerView(model: soundModel)
+                .padding(.top)
+
             HStack {
                 Button("Randomize") {
                     let nextMessage = Self.sampleReminders.randomElement()!
                     self.reminderTitle = nextMessage.0
                     self.reminderBody = nextMessage.1
+                    if reminderDeliveryMechanism == .notificationCenter {
+                        soundModel.selectRandom()
+                    }
                 }
                 Button("Reset") {
                     self.reminderTitle = AppUserDefaults.reminderTitle.getDefault()
                     self.reminderBody = AppUserDefaults.reminderBody.getDefault()
+                    soundModel.select(nil)
                 }
                 Spacer()
             }

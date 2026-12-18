@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		46377DF9285596440075A92E /* OpenConfigurationApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46377DF8285596440075A92E /* OpenConfigurationApp.swift */; };
 		46410EC32872484400043A1E /* AgentTestReminderViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46410EC22872484400043A1E /* AgentTestReminderViewModel.swift */; };
+		46D1A0E42F00000100C0FFEE /* NotificationSoundViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46D1A0E32F00000100C0FFEE /* NotificationSoundViewModel.swift */; };
 		46476798284EFC9900A7E6C9 /* DeliveryMechanism.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46476797284EFC9900A7E6C9 /* DeliveryMechanism.swift */; };
 		4647679A284EFD2D00A7E6C9 /* DeliveryMechanismNotification.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46476799284EFD2D00A7E6C9 /* DeliveryMechanismNotification.swift */; };
 		4647679C284F009E00A7E6C9 /* DeliveryMechanismAlert.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4647679B284F009E00A7E6C9 /* DeliveryMechanismAlert.swift */; };
@@ -40,6 +41,7 @@
 		837F1E1B27CADF1F00C249DA /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 837F1E1A27CADF1F00C249DA /* main.swift */; };
 		837FD81A27E6AB5000CDD61B /* FilePathItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 837FD81927E6AB5000CDD61B /* FilePathItemView.swift */; };
 		837FD81C27E6BA3500CDD61B /* ReminderTextEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 837FD81B27E6BA3500CDD61B /* ReminderTextEditView.swift */; };
+		46D1A0E22F00000100C0FFEE /* NotificationSoundPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46D1A0E12F00000100C0FFEE /* NotificationSoundPickerView.swift */; };
 		83A054B928088AD90033CD5E /* GpgTapNotifier.help in Resources */ = {isa = PBXBuildFile; fileRef = 83A054B828088AD90033CD5E /* GpgTapNotifier.help */; };
 		83C17BC12820336700EC59BB /* GPG Tap Notifier Installer in CopyFiles */ = {isa = PBXBuildFile; fileRef = 8334A631282031D000820038 /* GPG Tap Notifier Installer */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		83C17BC42820349F00EC59BB /* ArgumentParser in Frameworks */ = {isa = PBXBuildFile; productRef = 83C17BC32820349F00EC59BB /* ArgumentParser */; };
@@ -75,6 +77,7 @@
 /* Begin PBXFileReference section */
 		46377DF8285596440075A92E /* OpenConfigurationApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenConfigurationApp.swift; sourceTree = "<group>"; };
 		46410EC22872484400043A1E /* AgentTestReminderViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentTestReminderViewModel.swift; sourceTree = "<group>"; };
+		46D1A0E32F00000100C0FFEE /* NotificationSoundViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationSoundViewModel.swift; sourceTree = "<group>"; };
 		46476797284EFC9900A7E6C9 /* DeliveryMechanism.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeliveryMechanism.swift; sourceTree = "<group>"; };
 		46476799284EFD2D00A7E6C9 /* DeliveryMechanismNotification.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeliveryMechanismNotification.swift; sourceTree = "<group>"; };
 		4647679B284F009E00A7E6C9 /* DeliveryMechanismAlert.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeliveryMechanismAlert.swift; sourceTree = "<group>"; };
@@ -111,6 +114,7 @@
 		837F1E1A27CADF1F00C249DA /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
 		837FD81927E6AB5000CDD61B /* FilePathItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilePathItemView.swift; sourceTree = "<group>"; };
 		837FD81B27E6BA3500CDD61B /* ReminderTextEditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderTextEditView.swift; sourceTree = "<group>"; };
+		46D1A0E12F00000100C0FFEE /* NotificationSoundPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationSoundPickerView.swift; sourceTree = "<group>"; };
 		83A054B828088AD90033CD5E /* GpgTapNotifier.help */ = {isa = PBXFileReference; lastKnownFileType = folder; path = GpgTapNotifier.help; sourceTree = "<group>"; };
 		83C17BC6282048B500EC59BB /* GpgTapNotifierInstaller.entitlements */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.entitlements; path = GpgTapNotifierInstaller.entitlements; sourceTree = "<group>"; };
 		83C2E71A27E4464900FB7743 /* FilePathsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilePathsView.swift; sourceTree = "<group>"; };
@@ -171,6 +175,7 @@
 				464CDAF62870EFE300EAF1AD /* DeliveryMechanismTestButtonView.swift */,
 				464CDAF82870F3E800EAF1AD /* ProgressViewLoadingGpgConf.swift */,
 				837FD81B27E6BA3500CDD61B /* ReminderTextEditView.swift */,
+				46D1A0E12F00000100C0FFEE /* NotificationSoundPickerView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -198,6 +203,7 @@
 			children = (
 				835F7A9427DEC8C60046D482 /* GpgAgentConfViewModel.swift */,
 				46410EC22872484400043A1E /* AgentTestReminderViewModel.swift */,
+				46D1A0E32F00000100C0FFEE /* NotificationSoundViewModel.swift */,
 			);
 			path = ViewModel;
 			sourceTree = "<group>";
@@ -456,7 +462,9 @@
 				83C2E71B27E4464900FB7743 /* FilePathsView.swift in Sources */,
 				837F1DF827CADB1F00C249DA /* GpgTapNotifierApp.swift in Sources */,
 				837FD81C27E6BA3500CDD61B /* ReminderTextEditView.swift in Sources */,
+				46D1A0E22F00000100C0FFEE /* NotificationSoundPickerView.swift in Sources */,
 				46410EC32872484400043A1E /* AgentTestReminderViewModel.swift in Sources */,
+				46D1A0E42F00000100C0FFEE /* NotificationSoundViewModel.swift in Sources */,
 				464CDAF72870EFE300EAF1AD /* DeliveryMechanismTestButtonView.swift in Sources */,
 				835F7A9327DE87D30046D482 /* AsyncUtils.swift in Sources */,
 				46A442572856FA980012CE9A /* DeliveryMechanismChoiceView.swift in Sources */,

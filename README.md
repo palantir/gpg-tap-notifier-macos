@@ -65,6 +65,10 @@ The "Notification Center" alerting mechanism is subject a few macOS rules.
 - Is do not disturb enabled?
 - By default notifications are hidden when sharing your screen. See "*Allow notifications: When mirroring or sharing the display*" in the screenshot above.
 
+### Can I change the notification sound?
+
+Yes, when using the "Notification Center" delivery mechanism. Pick a sound under _Notification Settings_ in `GPG Tap Notifier.app`. To use your own sound, add an `.aiff`, `.aif`, `.wav` or `.caf` file shorter than 30 seconds to `~/Library/Sounds` first. The "Alert HUD" delivery mechanism doesn't play a sound.
+
 ### Does this work for Web Browsers?
 
 It does not. YubiKeys support different _interfaces_ and WebAuthn is a different interface than the _OpenPGP_ interface. Fortunately this tool isn't necessary for WebAuthn since most web browsers will tell you it's waiting on input from a security key. (As opposed to `git` and `gpg`, which provide no indicators.)
