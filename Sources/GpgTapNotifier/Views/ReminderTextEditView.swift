@@ -42,7 +42,7 @@ struct ReminderTextEditView: View {
             }
 
             Slider(value: $reminderTimeout, in: 0.5...10, step: 0.5) {
-                Text("Reminder Timeout: \(reminderTimeout, specifier: "%.1f")s")
+                Text("Notification timeout: \(reminderTimeout, specifier: "%.1f")s")
                     .padding(.trailing)
                     .fixedSize()
             } minimumValueLabel: {

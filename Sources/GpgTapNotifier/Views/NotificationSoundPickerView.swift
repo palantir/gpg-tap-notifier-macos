@@ -14,10 +14,10 @@ struct NotificationSoundPickerView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
-                Text("Notification Sound:")
+                Text("Notification sound:")
                 Spacer()
 
-                Picker("Notification Sound:", selection: Binding(get: { model.selectedSound }, set: model.select)) {
+                Picker("Notification sound:", selection: Binding(get: { model.selectedSound }, set: model.select)) {
                     Text("System Default").tag(String?.none)
                     Divider()
                     ForEach(model.availableSounds) { sound in
