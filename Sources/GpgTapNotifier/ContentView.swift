@@ -69,7 +69,7 @@ struct ContentView: View {
                     ReminderTextEditView()
                     Spacer()
                 }
-                .tabItem { Text("Message Text") }
+                .tabItem { Text("Notification Settings") }
             }.groupedTabViewStyle()
         }.padding(35)
     }

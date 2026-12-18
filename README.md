@@ -67,7 +67,7 @@ The "Notification Center" alerting mechanism is subject a few macOS rules.
 
 ### Can I change the notification sound?
 
-Yes, when using the "Notification Center" delivery mechanism. Pick a sound under _Delivery_ in `GPG Tap Notifier.app`. To use your own sound, add an `.aiff`, `.aif`, `.wav` or `.caf` file shorter than 30 seconds to `~/Library/Sounds` first. The "Alert HUD" delivery mechanism doesn't play a sound.
+Yes, when using the "Notification Center" delivery mechanism. Pick a sound under _Notification Settings_ in `GPG Tap Notifier.app`. To use your own sound, add an `.aiff`, `.aif`, `.wav` or `.caf` file shorter than 30 seconds to `~/Library/Sounds` first. The "Alert HUD" delivery mechanism doesn't play a sound.
 
 ### Does this work for Web Browsers?
 
